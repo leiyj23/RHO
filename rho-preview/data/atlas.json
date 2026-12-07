@@ -1,0 +1,1021 @@
+{
+  "demos": [
+    {
+      "id": "T001_mode_001",
+      "task": "T001",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Stable L",
+      "description": "Stable receive with the left hand",
+      "factors": {
+        "motion_timing": "no_slow_tag",
+        "hand_laterality": "left",
+        "behavior_variation": "stable"
+      },
+      "duration": 26.266667,
+      "video": "./media/demos/T001_mode_001.mp4",
+      "poster": "./media/posters/T001_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_002",
+      "task": "T001",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Stable R",
+      "description": "Stable receive with the right hand",
+      "factors": {
+        "motion_timing": "no_slow_tag",
+        "hand_laterality": "right",
+        "behavior_variation": "stable"
+      },
+      "duration": 21.6,
+      "video": "./media/demos/T001_mode_002.mp4",
+      "poster": "./media/posters/T001_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_003",
+      "task": "T001",
+      "subtask": "A",
+      "mode": "mode_003",
+      "name": "Slow L",
+      "description": "Stable-left receive; slow-reach tag",
+      "factors": {
+        "motion_timing": "slow_reach",
+        "hand_laterality": "left",
+        "behavior_variation": "stable"
+      },
+      "duration": 10.633333,
+      "video": "./media/demos/T001_mode_003.mp4",
+      "poster": "./media/posters/T001_mode_003.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_004",
+      "task": "T001",
+      "subtask": "A",
+      "mode": "mode_004",
+      "name": "Slow R",
+      "description": "Stable-right receive; slow-reach tag",
+      "factors": {
+        "motion_timing": "slow_reach",
+        "hand_laterality": "right",
+        "behavior_variation": "stable"
+      },
+      "duration": 12.933333,
+      "video": "./media/demos/T001_mode_004.mp4",
+      "poster": "./media/posters/T001_mode_004.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_005",
+      "task": "T001",
+      "subtask": "B",
+      "mode": "mode_005",
+      "name": "Swap L",
+      "description": "Switching protocol; recorded side L",
+      "factors": {
+        "hand_laterality": "left",
+        "behavior_variation": "switch"
+      },
+      "duration": 20.066667,
+      "video": "./media/demos/T001_mode_005.mp4",
+      "poster": "./media/posters/T001_mode_005.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_006",
+      "task": "T001",
+      "subtask": "B",
+      "mode": "mode_006",
+      "name": "Swap R",
+      "description": "Switching protocol; recorded side R",
+      "factors": {
+        "hand_laterality": "right",
+        "behavior_variation": "switch"
+      },
+      "duration": 26.566667,
+      "video": "./media/demos/T001_mode_006.mp4",
+      "poster": "./media/posters/T001_mode_006.webp?v=ego-v2"
+    },
+    {
+      "id": "T001_mode_007",
+      "task": "T001",
+      "subtask": "C",
+      "mode": "mode_007",
+      "name": "Shift L",
+      "description": "Reposition protocol; receive-side L",
+      "factors": {
+        "hand_laterality": "left",
+        "behavior_variation": "reposition"
+      },
+      "duration": 22.6,
+      "video": "./media/demos/T001_mode_007.mp4",
+      "poster": "./media/posters/T001_mode_007.webp?v=ego-v2"
+    },
+    {
+      "id": "T002_mode_001",
+      "task": "T002",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "1H L",
+      "description": "One human hand (L) + two robot arms",
+      "factors": {
+        "motion_timing": "no_slow_tag",
+        "effector_configuration": "one_human_hand_two_robot_arms"
+      },
+      "duration": 19.033333,
+      "video": "./media/demos/T002_mode_001.mp4",
+      "poster": "./media/posters/T002_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T002_mode_002",
+      "task": "T002",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "1H R",
+      "description": "One human hand (R) + two robot arms",
+      "factors": {
+        "motion_timing": "no_slow_tag",
+        "effector_configuration": "one_human_hand_two_robot_arms"
+      },
+      "duration": 20.266667,
+      "video": "./media/demos/T002_mode_002.mp4",
+      "poster": "./media/posters/T002_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T002_mode_005",
+      "task": "T002",
+      "subtask": "B",
+      "mode": "mode_005",
+      "name": "2H",
+      "description": "Two human hands + robot right arm; no slow tag",
+      "factors": {
+        "motion_timing": "no_slow_tag",
+        "effector_configuration": "two_human_hands_robot_right_arm"
+      },
+      "duration": 18.166667,
+      "video": "./media/demos/T002_mode_005.mp4",
+      "poster": "./media/posters/T002_mode_005.webp?v=ego-v2"
+    },
+    {
+      "id": "T003_mode_001",
+      "task": "T003",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Hold L",
+      "description": "Stable bottle presentation; holding hand L",
+      "factors": {
+        "hand_laterality": "left",
+        "behavior_variation": "stable"
+      },
+      "duration": 18.7,
+      "video": "./media/demos/T003_mode_001.mp4",
+      "poster": "./media/posters/T003_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T003_mode_002",
+      "task": "T003",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Hold R",
+      "description": "Stable bottle presentation; holding hand R",
+      "factors": {
+        "hand_laterality": "right",
+        "behavior_variation": "stable"
+      },
+      "duration": 14.2,
+      "video": "./media/demos/T003_mode_002.mp4",
+      "poster": "./media/posters/T003_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T003_mode_003",
+      "task": "T003",
+      "subtask": "B",
+      "mode": "mode_003",
+      "name": "Shift L",
+      "description": "Reposition bottle with the same left hand",
+      "factors": {
+        "hand_laterality": "left",
+        "behavior_variation": "reposition"
+      },
+      "duration": 29.866667,
+      "video": "./media/demos/T003_mode_003.mp4",
+      "poster": "./media/posters/T003_mode_003.webp?v=ego-v2"
+    },
+    {
+      "id": "T003_mode_004",
+      "task": "T003",
+      "subtask": "B",
+      "mode": "mode_004",
+      "name": "Shift R",
+      "description": "Reposition bottle with the same right hand",
+      "factors": {
+        "hand_laterality": "right",
+        "behavior_variation": "reposition"
+      },
+      "duration": 20.233333,
+      "video": "./media/demos/T003_mode_004.mp4",
+      "poster": "./media/posters/T003_mode_004.webp?v=ego-v2"
+    },
+    {
+      "id": "T004_mode_001",
+      "task": "T004",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "To L",
+      "description": "Co-carry to the target on the human left",
+      "factors": {
+        "spatial_target": "human_relative_left"
+      },
+      "duration": 27.066667,
+      "video": "./media/demos/T004_mode_001.mp4",
+      "poster": "./media/posters/T004_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T004_mode_002",
+      "task": "T004",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "To R",
+      "description": "Co-carry to the target on the human right",
+      "factors": {
+        "spatial_target": "human_relative_right"
+      },
+      "duration": 16.166667,
+      "video": "./media/demos/T004_mode_002.mp4",
+      "poster": "./media/posters/T004_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T005_mode_001",
+      "task": "T005",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Robot-led",
+      "description": "Robot initiates folding closure",
+      "factors": {
+        "interaction_leader": "robot_led"
+      },
+      "duration": 27.2,
+      "video": "./media/demos/T005_mode_001.mp4",
+      "poster": "./media/posters/T005_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T005_mode_002",
+      "task": "T005",
+      "subtask": "B",
+      "mode": "mode_002",
+      "name": "Human-led",
+      "description": "Human initiates folding closure",
+      "factors": {
+        "interaction_leader": "human_led"
+      },
+      "duration": 17.3,
+      "video": "./media/demos/T005_mode_002.mp4",
+      "poster": "./media/posters/T005_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T006_mode_001",
+      "task": "T006",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Left",
+      "description": "Human holds the large cup with the left hand",
+      "factors": {
+        "hand_laterality": "left"
+      },
+      "duration": 26.066667,
+      "video": "./media/demos/T006_mode_001.mp4",
+      "poster": "./media/posters/T006_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T006_mode_002",
+      "task": "T006",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Right",
+      "description": "Human holds the large cup with the right hand",
+      "factors": {
+        "hand_laterality": "right"
+      },
+      "duration": 14.566667,
+      "video": "./media/demos/T006_mode_002.mp4",
+      "poster": "./media/posters/T006_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T007_mode_001",
+      "task": "T007",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Left",
+      "description": "Human uses the left hand to hold the pouring cup",
+      "factors": {
+        "hand_laterality": "left"
+      },
+      "duration": 20.833333,
+      "video": "./media/demos/T007_mode_001.mp4",
+      "poster": "./media/posters/T007_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T007_mode_002",
+      "task": "T007",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Right",
+      "description": "Human uses the right hand to hold the pouring cup",
+      "factors": {
+        "hand_laterality": "right"
+      },
+      "duration": 21.866667,
+      "video": "./media/demos/T007_mode_002.mp4",
+      "poster": "./media/posters/T007_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T008_mode_001",
+      "task": "T008",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Left",
+      "description": "Human holds the measured object with the left hand",
+      "factors": {
+        "hand_laterality": "left"
+      },
+      "duration": 38.666667,
+      "video": "./media/demos/T008_mode_001.mp4",
+      "poster": "./media/posters/T008_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T008_mode_002",
+      "task": "T008",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Right",
+      "description": "Human holds the measured object with the right hand",
+      "factors": {
+        "hand_laterality": "right"
+      },
+      "duration": 22.0,
+      "video": "./media/demos/T008_mode_002.mp4",
+      "poster": "./media/posters/T008_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T009_mode_001",
+      "task": "T009",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Cup L",
+      "description": "Contested regime; recorded target cup on the human left",
+      "factors": {
+        "resource_competition": "contested_left_cup"
+      },
+      "duration": 18.833333,
+      "video": "./media/demos/T009_mode_001.mp4",
+      "poster": "./media/posters/T009_mode_001.webp?v=ego-v2"
+    },
+    {
+      "id": "T009_mode_002",
+      "task": "T009",
+      "subtask": "A",
+      "mode": "mode_002",
+      "name": "Cup R",
+      "description": "Contested regime; recorded target cup on the human right",
+      "factors": {
+        "resource_competition": "contested_right_cup"
+      },
+      "duration": 15.7,
+      "video": "./media/demos/T009_mode_002.mp4",
+      "poster": "./media/posters/T009_mode_002.webp?v=ego-v2"
+    },
+    {
+      "id": "T009_mode_003",
+      "task": "T009",
+      "subtask": "B",
+      "mode": "mode_003",
+      "name": "Both cups contested (observed)",
+      "description": "The human preempts the robot at both cups in succession.",
+      "factors": {
+        "resource_competition": "contested_both_cups"
+      },
+      "duration": 10.733333,
+      "video": "./media/demos/T009_mode_003.mp4",
+      "poster": "./media/posters/T009_mode_003.webp?v=ego-v2"
+    },
+    {
+      "id": "T010_mode_001",
+      "task": "T010",
+      "subtask": "A",
+      "mode": "mode_001",
+      "name": "Fixed",
+      "description": "Fixed protocol: human clears, robot places",
+      "factors": {},
+      "duration": 23.533333,
+      "video": "./media/demos/T010_mode_001.mp4",
+      "poster": "./media/posters/T010_mode_001.webp?v=ego-v2"
+    }
+  ],
+  "topologies": [
+    {
+      "id": "possession_transfer",
+      "name": "Possession Transfer",
+      "color": "#169FBE",
+      "tasks": [
+        {
+          "id": "T001",
+          "name": "Cup Handover",
+          "role": "Robot-to-Human",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Stable",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Stable L",
+                  "description": "Stable receive with the left hand",
+                  "demos": [
+                    "T001_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Stable R",
+                  "description": "Stable receive with the right hand",
+                  "demos": [
+                    "T001_mode_002"
+                  ]
+                },
+                {
+                  "id": "mode_003",
+                  "name": "Slow L",
+                  "description": "Stable-left receive; slow-reach tag",
+                  "demos": [
+                    "T001_mode_003"
+                  ]
+                },
+                {
+                  "id": "mode_004",
+                  "name": "Slow R",
+                  "description": "Stable-right receive; slow-reach tag",
+                  "demos": [
+                    "T001_mode_004"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Hand switch",
+              "modes": [
+                {
+                  "id": "mode_005",
+                  "name": "Swap L",
+                  "description": "Switching protocol; recorded side L",
+                  "demos": [
+                    "T001_mode_005"
+                  ]
+                },
+                {
+                  "id": "mode_006",
+                  "name": "Swap R",
+                  "description": "Switching protocol; recorded side R",
+                  "demos": [
+                    "T001_mode_006"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "C",
+              "name": "Position shift",
+              "modes": [
+                {
+                  "id": "mode_007",
+                  "name": "Shift L",
+                  "description": "Reposition protocol; receive-side L",
+                  "demos": [
+                    "T001_mode_007"
+                  ]
+                },
+                {
+                  "id": "mode_008",
+                  "name": "Shift R",
+                  "description": "Reposition protocol; receive-side R",
+                  "demos": []
+                }
+              ],
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "T002",
+          "name": "Cable Handover",
+          "role": "Robot-to-Human",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "One hand",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "1H L",
+                  "description": "One human hand (L) + two robot arms",
+                  "demos": [
+                    "T002_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "1H R",
+                  "description": "One human hand (R) + two robot arms",
+                  "demos": [
+                    "T002_mode_002"
+                  ]
+                },
+                {
+                  "id": "mode_003",
+                  "name": "Slow L",
+                  "description": "One human hand (L) + two robot arms; slow-reach tag",
+                  "demos": []
+                },
+                {
+                  "id": "mode_004",
+                  "name": "Slow R",
+                  "description": "One human hand (R) + two robot arms; slow-reach tag",
+                  "demos": []
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Two hands",
+              "modes": [
+                {
+                  "id": "mode_005",
+                  "name": "2H",
+                  "description": "Two human hands + robot right arm; no slow tag",
+                  "demos": [
+                    "T002_mode_005"
+                  ]
+                },
+                {
+                  "id": "mode_006",
+                  "name": "2H Slow",
+                  "description": "Two human hands + robot right arm; slow-reach tag",
+                  "demos": []
+                }
+              ],
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "T003",
+          "name": "Bottle Handover",
+          "role": "Human-to-Robot",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Stable",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Hold L",
+                  "description": "Stable bottle presentation; holding hand L",
+                  "demos": [
+                    "T003_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Hold R",
+                  "description": "Stable bottle presentation; holding hand R",
+                  "demos": [
+                    "T003_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Reposition",
+              "modes": [
+                {
+                  "id": "mode_003",
+                  "name": "Shift L",
+                  "description": "Reposition bottle with the same left hand",
+                  "demos": [
+                    "T003_mode_003"
+                  ]
+                },
+                {
+                  "id": "mode_004",
+                  "name": "Shift R",
+                  "description": "Reposition bottle with the same right hand",
+                  "demos": [
+                    "T003_mode_004"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joint_manipulation",
+      "name": "Joint Manipulation",
+      "color": "#A78BFA",
+      "tasks": [
+        {
+          "id": "T004",
+          "name": "Box Carrying",
+          "role": "",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Co-carry",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "To L",
+                  "description": "Co-carry to the target on the human left",
+                  "demos": [
+                    "T004_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "To R",
+                  "description": "Co-carry to the target on the human right",
+                  "demos": [
+                    "T004_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "T005",
+          "name": "Towel Folding",
+          "role": "",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Robot-led",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Robot-led",
+                  "description": "Robot initiates folding closure",
+                  "demos": [
+                    "T005_mode_001"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Human-led",
+              "modes": [
+                {
+                  "id": "mode_002",
+                  "name": "Human-led",
+                  "description": "Human initiates folding closure",
+                  "demos": [
+                    "T005_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supportive_manipulation",
+      "name": "Supportive Manipulation",
+      "color": "#FFB347",
+      "tasks": [
+        {
+          "id": "T006",
+          "name": "Cup Insertion",
+          "role": "Human as Supporter",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Single cup",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Left",
+                  "description": "Human holds the large cup with the left hand",
+                  "demos": [
+                    "T006_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Right",
+                  "description": "Human holds the large cup with the right hand",
+                  "demos": [
+                    "T006_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Two cups",
+              "modes": [],
+              "note": "This is a planned protocol. Audited legacy B-coded recordings were single-cup trials; there is no verified two-cup clip in this preview."
+            }
+          ]
+        },
+        {
+          "id": "T007",
+          "name": "Liquid Pouring",
+          "role": "Robot as Supporter",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Pour",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Left",
+                  "description": "Human uses the left hand to hold the pouring cup",
+                  "demos": [
+                    "T007_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Right",
+                  "description": "Human uses the right hand to hold the pouring cup",
+                  "demos": [
+                    "T007_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        },
+        {
+          "id": "T008",
+          "name": "Tape Measuring",
+          "role": "Robot as Supporter",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Measure",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Left",
+                  "description": "Human holds the measured object with the left hand",
+                  "demos": [
+                    "T008_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Right",
+                  "description": "Human holds the measured object with the right hand",
+                  "demos": [
+                    "T008_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel_manipulation",
+      "name": "Parallel Manipulation",
+      "color": "#55D68A",
+      "tasks": [
+        {
+          "id": "T009",
+          "name": "Cup Retrieval",
+          "role": "",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Single contest",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Cup L",
+                  "description": "Contested regime; recorded target cup on the human left",
+                  "demos": [
+                    "T009_mode_001"
+                  ]
+                },
+                {
+                  "id": "mode_002",
+                  "name": "Cup R",
+                  "description": "Contested regime; recorded target cup on the human right",
+                  "demos": [
+                    "T009_mode_002"
+                  ]
+                }
+              ],
+              "note": ""
+            },
+            {
+              "id": "B",
+              "name": "Double contest",
+              "modes": [
+                {
+                  "id": "mode_003",
+                  "name": "Both cups contested (observed)",
+                  "description": "The human preempts the robot at both cups in succession.",
+                  "demos": [
+                    "T009_mode_003"
+                  ]
+                }
+              ],
+              "note": "One observed double-contest illustration is available here. It does not validate all B-coded episodes in the audit."
+            }
+          ]
+        },
+        {
+          "id": "T010",
+          "name": "Clear and Place",
+          "role": "",
+          "subtasks": [
+            {
+              "id": "A",
+              "name": "Clear & place",
+              "modes": [
+                {
+                  "id": "mode_001",
+                  "name": "Fixed",
+                  "description": "Fixed protocol: human clears, robot places",
+                  "demos": [
+                    "T010_mode_001"
+                  ]
+                }
+              ],
+              "note": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "id": "hand_laterality",
+      "name": "Hand Laterality",
+      "description": "Human participant’s operative hand.",
+      "icon": "./icons/hand-laterality.svg",
+      "values": [
+        {
+          "id": "left",
+          "name": "Left human hand",
+          "description": "Human left hand."
+        },
+        {
+          "id": "right",
+          "name": "Right human hand",
+          "description": "Human right hand."
+        }
+      ]
+    },
+    {
+      "id": "effector_configuration",
+      "name": "Effector Configuration",
+      "description": "Contexts are paired counts of human hands and active robot arms.",
+      "icon": "./icons/effector-configuration.svg",
+      "values": [
+        {
+          "id": "one_human_hand_two_robot_arms",
+          "name": "One human hand + two robot arms",
+          "description": "Task002 paired condition."
+        },
+        {
+          "id": "two_human_hands_robot_right_arm",
+          "name": "Two human hands + robot right arm",
+          "description": "Task002 paired condition. R identifies the robot’s right arm."
+        }
+      ]
+    },
+    {
+      "id": "spatial_target",
+      "name": "Spatial Target",
+      "description": "Space-anchored task destination, not hand laterality.",
+      "icon": "./icons/spatial-target.svg",
+      "values": [
+        {
+          "id": "human_relative_left",
+          "name": "Left spatial target",
+          "description": "Interact with the left target location."
+        },
+        {
+          "id": "human_relative_right",
+          "name": "Right spatial target",
+          "description": "Interact with the right target location."
+        }
+      ]
+    },
+    {
+      "id": "interaction_leader",
+      "name": "Interaction Leader",
+      "description": "Which partner leads the task.",
+      "icon": "./icons/interaction-leader.svg",
+      "values": [
+        {
+          "id": "human_led",
+          "name": "Human-led",
+          "description": "Person leads."
+        },
+        {
+          "id": "robot_led",
+          "name": "Robot-led",
+          "description": "Robot leads."
+        }
+      ]
+    },
+    {
+      "id": "behavior_variation",
+      "name": "Behavior Variation",
+      "description": "The human’s state changes or remains stable during an interaction.",
+      "icon": "./icons/behavior-variation.svg",
+      "values": [
+        {
+          "id": "stable",
+          "name": "Stable",
+          "description": "Keep the original receiving or offering state."
+        },
+        {
+          "id": "switch",
+          "name": "Switch",
+          "description": "Switch hands during the interaction."
+        },
+        {
+          "id": "reposition",
+          "name": "Reposition",
+          "description": "Change the physical interaction location during the interaction."
+        }
+      ]
+    },
+    {
+      "id": "motion_timing",
+      "name": "Motion Timing",
+      "description": "Qualitative timing or speed of the human reaching motion.",
+      "icon": "./icons/motion-timing.svg",
+      "values": [
+        {
+          "id": "slow_reach",
+          "name": "Slow reach",
+          "description": "Qualitative slower reach in the recorded protocol. No speed threshold is implied."
+        },
+        {
+          "id": "no_slow_tag",
+          "name": "No slow-reach tag",
+          "description": "No slow-reach tag in the observed recording for this task. This is not a quantified or verified fast condition."
+        }
+      ]
+    },
+    {
+      "id": "resource_competition",
+      "name": "Resource Competition",
+      "description": "Whether the hand and gripper compete for the same cup.",
+      "icon": "./icons/resource-competition.svg",
+      "values": [
+        {
+          "id": "contested_left_cup",
+          "name": "Contested, L cup",
+          "description": "Optional cup-side value. It is not human hand laterality."
+        },
+        {
+          "id": "contested_right_cup",
+          "name": "Contested, R cup",
+          "description": "Optional cup-side value. It is not human hand laterality."
+        },
+        {
+          "id": "contested_both_cups",
+          "name": "Both cups contested",
+          "description": "The same resource-competition relation occurs on both cups in succession; uses the existing contested icon."
+        },
+        {
+          "id": "independent_retrieval",
+          "name": "Independent retrieval",
+          "description": "Robot retrieves without intervening human cup pickup."
+        }
+      ]
+    }
+  ]
+}

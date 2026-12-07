@@ -1,0 +1,452 @@
+{
+  "schema": "rho-interact/growth-v2",
+  "asOf": "2026-12-06",
+  "planned": 8650,
+  "topologies": [
+    {
+      "id": "possession_transfer",
+      "name": "Possession Transfer",
+      "color": "#169FBE"
+    },
+    {
+      "id": "joint_manipulation",
+      "name": "Joint Manipulation",
+      "color": "#A78BFA"
+    },
+    {
+      "id": "supportive_manipulation",
+      "name": "Supportive Manipulation",
+      "color": "#FFB347"
+    },
+    {
+      "id": "parallel_manipulation",
+      "name": "Parallel Manipulation",
+      "color": "#55D68A"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "name": "Cup Handover",
+      "topology": "possession_transfer",
+      "planned": 2000,
+      "subtasks": [
+        {
+          "key": "T001/A",
+          "id": "A",
+          "name": "Stable",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T001/A/stable-l",
+              "name": "Stable L",
+              "description": "Stable receive with the left hand",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T001/A/stable-r",
+              "name": "Stable R",
+              "description": "Stable receive with the right hand",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T001/A/slow-l",
+              "name": "Slow L",
+              "description": "Stable-left receive; slow-reach tag",
+              "first": "2026-11-12"
+            },
+            {
+              "key": "T001/A/slow-r",
+              "name": "Slow R",
+              "description": "Stable-right receive; slow-reach tag",
+              "first": "2026-11-12"
+            }
+          ]
+        },
+        {
+          "key": "T001/B",
+          "id": "B",
+          "name": "Hand switch",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T001/B/switch-l",
+              "name": "Swap L",
+              "description": "Switching protocol; recorded side L",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T001/B/switch-r",
+              "name": "Swap R",
+              "description": "Switching protocol; recorded side R",
+              "first": "2026-10-31"
+            }
+          ]
+        },
+        {
+          "key": "T001/C",
+          "id": "C",
+          "name": "Position shift",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T001/C/shift-l",
+              "name": "Shift L",
+              "description": "Reposition protocol; receive-side L",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T001/C/shift-r",
+              "name": "Shift R",
+              "description": "Reposition protocol; receive-side R",
+              "first": "2026-11-28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T002",
+      "name": "Cable Handover",
+      "topology": "possession_transfer",
+      "planned": 1500,
+      "subtasks": [
+        {
+          "key": "T002/A",
+          "id": "A",
+          "name": "One hand",
+          "status": "partly_unresolved_below_task",
+          "modes": [
+            {
+              "key": "T002/A/one-l",
+              "name": "1H L",
+              "description": "One human hand (L) + two robot arms",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T002/A/one-r",
+              "name": "1H R",
+              "description": "One human hand (R) + two robot arms",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T002/A/one-slow-l",
+              "name": "Slow L",
+              "description": "One human hand (L) + two robot arms; slow-reach tag",
+              "first": "2026-11-12"
+            },
+            {
+              "key": "T002/A/one-slow-r",
+              "name": "Slow R",
+              "description": "One human hand (R) + two robot arms; slow-reach tag",
+              "first": "2026-11-12"
+            }
+          ]
+        },
+        {
+          "key": "T002/B",
+          "id": "B",
+          "name": "Two hands",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T002/B/two",
+              "name": "2H",
+              "description": "Two human hands + robot right arm; no slow tag",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T002/B/two-slow",
+              "name": "2H Slow",
+              "description": "Two human hands + robot right arm; slow-reach tag",
+              "first": "2026-11-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T003",
+      "name": "Bottle Handover",
+      "topology": "possession_transfer",
+      "planned": 1000,
+      "subtasks": [
+        {
+          "key": "T003/A",
+          "id": "A",
+          "name": "Stable",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T003/A/stable-l",
+              "name": "Hold L",
+              "description": "Stable bottle presentation; holding hand L",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T003/A/stable-r",
+              "name": "Hold R",
+              "description": "Stable bottle presentation; holding hand R",
+              "first": "2026-10-31"
+            }
+          ]
+        },
+        {
+          "key": "T003/B",
+          "id": "B",
+          "name": "Reposition",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T003/B/shift-l",
+              "name": "Shift L",
+              "description": "Reposition bottle with the same left hand",
+              "first": "2026-10-31"
+            },
+            {
+              "key": "T003/B/shift-r",
+              "name": "Shift R",
+              "description": "Reposition bottle with the same right hand",
+              "first": "2026-10-31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T004",
+      "name": "Box Carrying",
+      "topology": "joint_manipulation",
+      "planned": 600,
+      "subtasks": [
+        {
+          "key": "T004/A",
+          "id": "A",
+          "name": "Co-carry",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T004/A/target-l",
+              "name": "To L",
+              "description": "Co-carry to the target on the human left",
+              "first": "2026-11-03"
+            },
+            {
+              "key": "T004/A/target-r",
+              "name": "To R",
+              "description": "Co-carry to the target on the human right",
+              "first": "2026-11-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T005",
+      "name": "Towel Folding",
+      "topology": "joint_manipulation",
+      "planned": 600,
+      "subtasks": [
+        {
+          "key": "T005/A",
+          "id": "A",
+          "name": "Robot-led",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T005/A/robot-led",
+              "name": "Robot-led",
+              "description": "Robot initiates folding closure",
+              "first": "2026-11-03"
+            }
+          ]
+        },
+        {
+          "key": "T005/B",
+          "id": "B",
+          "name": "Human-led",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T005/B/human-led",
+              "name": "Human-led",
+              "description": "Human initiates folding closure",
+              "first": "2026-11-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T006",
+      "name": "Cup Insertion",
+      "topology": "supportive_manipulation",
+      "planned": 600,
+      "subtasks": [
+        {
+          "key": "T006/A",
+          "id": "A",
+          "name": "Single cup",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T006/A/support-l",
+              "name": "Left",
+              "description": "Human holds the large cup with the left hand",
+              "first": "2026-11-03"
+            },
+            {
+              "key": "T006/A/support-r",
+              "name": "Right",
+              "description": "Human holds the large cup with the right hand",
+              "first": "2026-11-03"
+            }
+          ]
+        },
+        {
+          "key": "T006/B",
+          "id": "B",
+          "name": "Two cups",
+          "status": "zero_verified_legacy_protocol_matches",
+          "modes": []
+        }
+      ]
+    },
+    {
+      "id": "T007",
+      "name": "Liquid Pouring",
+      "topology": "supportive_manipulation",
+      "planned": 600,
+      "subtasks": [
+        {
+          "key": "T007/A",
+          "id": "A",
+          "name": "Pour",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T007/A/pour-l",
+              "name": "Left",
+              "description": "Human uses the left hand to hold the pouring cup",
+              "first": "2026-11-03"
+            },
+            {
+              "key": "T007/A/pour-r",
+              "name": "Right",
+              "description": "Human uses the right hand to hold the pouring cup",
+              "first": "2026-11-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T008",
+      "name": "Tape Measuring",
+      "topology": "supportive_manipulation",
+      "planned": 600,
+      "subtasks": [
+        {
+          "key": "T008/A",
+          "id": "A",
+          "name": "Measure",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T008/A/hold-l",
+              "name": "Left",
+              "description": "Human holds the measured object with the left hand",
+              "first": "2026-11-03"
+            },
+            {
+              "key": "T008/A/hold-r",
+              "name": "Right",
+              "description": "Human holds the measured object with the right hand",
+              "first": "2026-11-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T009",
+      "name": "Cup Retrieval",
+      "topology": "parallel_manipulation",
+      "planned": 750,
+      "subtasks": [
+        {
+          "key": "T009/A",
+          "id": "A",
+          "name": "Single contest",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T009/A/cup-l",
+              "name": "Cup L",
+              "description": "Contested regime; recorded target cup on the human left",
+              "first": "2026-11-12"
+            },
+            {
+              "key": "T009/A/cup-r",
+              "name": "Cup R",
+              "description": "Contested regime; recorded target cup on the human right",
+              "first": "2026-11-12"
+            }
+          ]
+        },
+        {
+          "key": "T009/B",
+          "id": "B",
+          "name": "Double contest",
+          "status": "matching_count_not_established",
+          "modes": []
+        }
+      ]
+    },
+    {
+      "id": "T010",
+      "name": "Clear and Place",
+      "topology": "parallel_manipulation",
+      "planned": 400,
+      "subtasks": [
+        {
+          "key": "T010/A",
+          "id": "A",
+          "name": "Clear & place",
+          "status": "recorded_conditions",
+          "modes": [
+            {
+              "key": "T010/A/fixed",
+              "name": "Fixed",
+              "description": "Fixed protocol: human clears, robot places",
+              "first": "2026-11-12"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "partners": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012"
+  ],
+  "definitions": {
+    "recorded": "All formal canonical episodes, including unresolved task assignments.",
+    "planned": "Frozen V13 collection plan for ten classified tasks.",
+    "motion": "Robot-frame RAW42 audit-qualified at snapshot time among episodes recorded by the selected capture date.",
+    "subtasks": "Recorded protocol codes. Legacy codes are not treated as evidence that the intended behavior occurred.",
+    "modeFirst": "Earliest capture date with an assigned fine-grained recorded condition; not the date the condition was annotated.",
+    "duration": "Sum of audited duration seconds, not inferred from media frames.",
+    "history": "Exact snapshots on dates with audited captures; no synthetic daily observations or between-date counts."
+  }
+}

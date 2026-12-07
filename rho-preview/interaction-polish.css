@@ -1,0 +1,326 @@
+/* Presentation layer for the requested controls only, deliberately outside
+   the Hero, research media, scientific diagrams and their state machines. */
+:where(
+  #paper-figure figcaption > a[data-open-figure], #teaser > summary, #teaser [data-teaser],
+  #atlas-app .topology-choice, #atlas-app .clip-thumb, #dynamics-app [data-dynamics],
+  #concept-play, #growth-play, #growth-latest, #history .history-tabs button,
+  :is(#prediction-app,#evolution-app) .wam-player :is([data-play-forecast],[data-replay]),
+  #evolution-app [data-anchor-pick]
+) {
+  --rho-scale: 1;
+  --rho-hover-scale: 1.025;
+  --rho-selected-scale: 1.025;
+  scale: var(--rho-scale);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 320ms cubic-bezier(.21,1.49,.43,1),
+    color 165ms ease, font-weight 185ms ease,
+    background-color 165ms ease, border-color 210ms ease,
+    box-shadow 165ms ease, text-decoration-color 180ms ease;
+}
+
+/* Use the actual last pointer, not the primary-device heuristic: this
+   works both on a mouse-equipped tablet and on a normal desktop. */
+:where(html[data-rho-pointer=fine]) :where(
+  #paper-figure figcaption > a[data-open-figure], #teaser > summary, #teaser [data-teaser],
+  #atlas-app .topology-choice, #atlas-app .clip-thumb, #dynamics-app [data-dynamics],
+  #concept-play, #growth-play, #growth-latest, #history .history-tabs button,
+  :is(#prediction-app,#evolution-app) .wam-player :is([data-play-forecast],[data-replay]),
+  #evolution-app [data-anchor-pick]
+):where(:hover:not(:disabled)) { --rho-scale: var(--rho-hover-scale); }
+
+:where(
+  #paper-figure figcaption > a[data-open-figure], #teaser [data-teaser],
+  #atlas-app .topology-choice, #atlas-app .clip-thumb, #dynamics-app [data-dynamics],
+  #growth-play, #history .history-tabs button,
+  :is(#prediction-app,#evolution-app) .wam-player [data-play-forecast],
+  #evolution-app [data-anchor-pick]
+):is([aria-pressed=true],[aria-expanded=true],.playing) { --rho-scale: var(--rho-selected-scale); }
+
+/* iOS/Android can retain :active after dispatching click. Only paint a
+   touch press while that pointer is actually down. */
+:where(html:not([data-rho-pointer=coarse]),html[data-rho-touch=down]) :where(
+  #paper-figure figcaption > a[data-open-figure], #teaser > summary, #teaser [data-teaser],
+  #atlas-app .topology-choice, #atlas-app .clip-thumb, #dynamics-app [data-dynamics],
+  #concept-play, #growth-play, #growth-latest, #history .history-tabs button,
+  :is(#prediction-app,#evolution-app) .wam-player :is([data-play-forecast],[data-replay]),
+  #evolution-app [data-anchor-pick]
+):active:not(:disabled) {
+  --rho-scale: .972;
+  transition: scale 85ms cubic-bezier(.26,0,.52,1), color 110ms ease, border-color 130ms ease;
+}
+
+:where(
+  #teaser [data-teaser], #atlas-app .topology-choice, #atlas-app .clip-thumb,
+  #dynamics-app [data-dynamics], #concept-play, #growth-play, #growth-latest,
+  #history .history-tabs button, #evolution-app [data-anchor-pick],
+  :is(#prediction-app,#evolution-app) .wam-player :is([data-play-forecast],[data-replay])
+):disabled {
+  --rho-scale: 1;
+  transition: none;
+  animation: none;
+  opacity: .55;
+}
+
+#paper-figure .first-figure figcaption {
+  font-size: clamp(18px, calc(15px + .32vw), 20px);
+  line-height: 1.38;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+}
+#paper-figure .first-figure figcaption strong { font-weight: 670; }
+#paper-figure .first-figure figcaption > a[data-open-figure],
+#teaser > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .67em;
+  width: fit-content;
+  max-width: 100%;
+  color: #354b58;
+  font-weight: 655;
+}
+#paper-figure .first-figure figcaption > a[data-open-figure] {
+  font-size: inherit;
+  white-space: normal;
+  text-decoration: underline;
+  text-decoration-color: #8297a3;
+  text-underline-offset: .29em;
+  text-decoration-thickness: 1.5px;
+  transform-origin: right center;
+}
+#paper-figure .first-figure figcaption > a:is(:hover,[aria-expanded=true]) {
+  color: #215369;
+  text-decoration-color: #215369;
+}
+#teaser > summary {
+  font-size: 17px;
+  list-style: none;
+  transform-origin: left center;
+}
+#teaser > summary::marker { content: ""; }
+#teaser > summary::-webkit-details-marker { display: none; }
+#teaser > summary:hover { color: #215369; }
+#paper-figure figcaption > a[data-open-figure]::after,
+#teaser > summary::after {
+  content: "";
+  flex: 0 0 .41em;
+  height: .41em;
+  border: solid currentColor;
+  border-width: 0 1.65px 1.65px 0;
+  transform: translateY(-.1em) rotate(45deg);
+  transition: transform 265ms cubic-bezier(.2,.71,.27,1);
+}
+#paper-figure figcaption > a[aria-expanded=true]::after,
+#teaser[open] > summary::after { transform: translateY(.1em) rotate(225deg); }
+#teaser[open] > summary:not(:active) {
+  animation: rho-drawer-settle 332ms cubic-bezier(.24,.65,.29,1);
+}
+#teaser[open] > summary::after {
+  animation: rho-drawer-chevron 285ms cubic-bezier(.18,.76,.26,1);
+}
+@keyframes rho-drawer-settle {
+  0% { scale: .975; }
+  57% { scale: 1.036; }
+  100% { scale: var(--rho-scale); }
+}
+@keyframes rho-drawer-chevron {
+  from { transform: translateY(-.1em) rotate(45deg); }
+  to { transform: translateY(.1em) rotate(225deg); }
+}
+#teaser .teaser-picks { gap: clamp(13px, 2.1vw, 22px); }
+#teaser .teaser-picks [data-teaser] {
+  --rho-theme: #5b7384;
+  --rho-selected-scale: 1.064;
+  --rho-hover-scale: 1.026;
+  position: relative;
+  min-width: 0;
+  min-height: 41px;
+  padding-inline: 5px;
+  font-size: 15px;
+}
+#teaser .teaser-picks [data-teaser=model] { --rho-theme: var(--gold); }
+#teaser .teaser-picks [data-teaser=data] { --rho-theme: var(--cyan); }
+#teaser .teaser-picks [data-teaser][aria-pressed=true] {
+  font-weight: 755;
+  color: color-mix(in srgb, var(--rho-theme) 61%, var(--ink));
+  border-bottom-color: #dadfe2;
+}
+#teaser .teaser-picks [data-teaser]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  opacity: 0;
+  scale: .72 1;
+  transform-origin: left;
+  background: var(--rho-theme);
+  transition: scale 290ms cubic-bezier(.19,.8,.27,1), opacity 180ms ease;
+  pointer-events: none;
+}
+#teaser .teaser-picks [data-teaser][aria-pressed=true]::after { scale: 1; opacity: 1; }
+
+#atlas-app .topology-choice {
+  --rho-selected-scale: 1.043;
+  --rho-hover-scale: 1.023;
+  transform-origin: center 58%;
+}
+#atlas-app .topology-choice strong {
+  transition: font-weight 185ms ease, color 170ms ease;
+}
+#atlas-app .topology-choice[aria-pressed=true] strong {
+  font-weight: 765;
+  color: color-mix(in srgb, var(--topology) 37%, var(--ink));
+}
+#atlas-app .topology-choice .relation { transition: stroke 180ms ease; }
+#atlas-app .topology-choice .relation-object { transition: fill 200ms ease; }
+#atlas-app .topology-choice[aria-pressed=true] .relation {
+  stroke: color-mix(in srgb, var(--topology) 49%, #42525d);
+}
+#atlas-app .filmstrip-track {
+  /* Overflow scroll stays native. This room fits the full selected tile,
+     even where the viewport clips at the first and last end of the rail. */
+  gap: 11px;
+  padding: 8px 9px 10px;
+  scroll-padding-inline: 9px;
+}
+#atlas-app .clip-thumb {
+  --rho-selected-scale: 1.053;
+  --rho-hover-scale: 1.028;
+  transform-origin: center center;
+}
+#atlas-app .clip-thumb b { transition: font-weight 185ms ease, color 170ms ease; }
+#atlas-app .clip-thumb[aria-pressed=true] {
+  box-shadow: inset 0 -1px 0 var(--atlas-accent);
+}
+#atlas-app .clip-thumb[aria-pressed=true] b {
+  font-weight: 755;
+  color: color-mix(in srgb, var(--atlas-accent) 30%, var(--ink));
+}
+#atlas-app .clip-thumb[aria-pressed=true] span { color: var(--ink2); }
+
+#dynamics-app [data-dynamics] {
+  --rho-selected-scale: 1.070;
+  --rho-hover-scale: 1.028;
+  transform-origin: left center;
+}
+#dynamics-app [data-dynamics][aria-pressed=true] {
+  color: color-mix(in srgb, var(--gold) 55%, var(--ink));
+  font-weight: 765;
+}
+#dynamics-app .timing-text { position: relative; }
+#dynamics-app .timing-text::before {
+  content:"";
+  position: absolute;
+  left: -9px;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  opacity: 0;
+  scale: 1 .62;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--gold) 75%, #fff);
+  transition: opacity 180ms ease, scale 280ms cubic-bezier(.21,1.31,.43,1);
+  pointer-events: none;
+}
+#dynamics-app .timing-row.selected .timing-text::before { opacity: 1; scale: 1; }
+#concept-play { inline-size: 128px; white-space: nowrap; }
+#growth-play { inline-size: 194px; white-space: nowrap; }
+#growth-play.playing { border-color: #7cabb5; background: #f0f6f7; }
+#history .history-tabs button[aria-pressed=true] { font-weight: 685; color: #325965; }
+#evolution-app [data-anchor-pick] {
+  --rho-selected-scale: 1.025;
+  --rho-hover-scale: 1.015;
+  transform-origin: left center;
+}
+#evolution-app [data-anchor-pick][aria-pressed=true] b { font-weight: 700; }
+
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])) {
+  --rho-range-accent: #a77945;
+  --rho-range-trough: #dce2e5;
+  --rho-thumb-diameter: 15px;
+  --rho-thumb-scale: 1;
+  --rho-stop: calc(var(--rho-thumb-diameter) / 2 + (100% - var(--rho-thumb-diameter)) * var(--range-fraction, 0));
+  --rho-fill: linear-gradient(to right, var(--rho-range-accent) 0 var(--rho-stop), var(--rho-range-trough) var(--rho-stop) 100%);
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  block-size: 23px;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  min-width: 0;
+  cursor: grab;
+}
+#dynamics-app #concept-range { --rho-range-accent: #4f7280; }
+#stats-app #date-picker { --rho-range-accent: #16869e; }
+:where(html[data-rho-pointer=fine]) :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):hover:not(:disabled) {
+  --rho-thumb-scale: 1.15;
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):focus-visible {
+  --rho-thumb-scale: 1.12;
+}
+:where(html:not([data-rho-pointer=coarse]),html[data-rho-touch=down]) :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):active:not(:disabled) {
+  --rho-thumb-scale: 1.27;
+  cursor: grabbing;
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):disabled {
+  --rho-thumb-scale: 1;
+  opacity: .55;
+  cursor: not-allowed;
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-webkit-slider-runnable-track {
+  block-size: 4px;
+  border-radius: 3px;
+  background: var(--rho-fill);
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-moz-range-track {
+  block-size: 4px;
+  border-radius: 3px;
+  background: var(--rho-fill);
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--rho-thumb-diameter);
+  height: var(--rho-thumb-diameter);
+  margin-top: calc((4px - var(--rho-thumb-diameter)) / 2);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--rho-range-accent);
+  box-shadow: 0 0 0 1px var(--rho-range-accent);
+  transform: scale(var(--rho-thumb-scale));
+  transition: transform 236ms cubic-bezier(.2,1.42,.37,1);
+}
+:is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--rho-thumb-diameter);
+  height: var(--rho-thumb-diameter);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--rho-range-accent);
+  box-shadow: 0 0 0 1px var(--rho-range-accent);
+  transform: scale(var(--rho-thumb-scale));
+  transition: transform 236ms cubic-bezier(.2,1.42,.37,1);
+}
+:where(html:not([data-rho-pointer=coarse]),html[data-rho-touch=down]) :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):active::-webkit-slider-thumb {
+  transition-duration: 95ms;
+}
+:where(html:not([data-rho-pointer=coarse]),html[data-rho-touch=down]) :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor])):active::-moz-range-thumb {
+  transition-duration: 95ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-webkit-slider-thumb {
+    transition: none !important;
+  }
+  :is(#concept-range, #date-picker, :is(#prediction-app,#evolution-app) input:is([data-step],[data-anchor]))::-moz-range-thumb {
+    transition: none !important;
+  }
+}
+
+@media (max-width:730px) {
+  #paper-figure .first-figure figcaption { font-size: 16px; gap: 7px; }
+  #paper-figure .first-figure figcaption > a[data-open-figure] { transform-origin: left center; }
+  #teaser > summary { font-size: 16px; }
+  #teaser .teaser-picks { gap: 10px; }
+  #teaser .teaser-picks [data-teaser] { font-size: clamp(12px,3.29vw,14px); padding-inline: 3px; }
+  #growth-play { inline-size: 171px; }
+  #concept-play { inline-size: 124px; font-size: 13px; }
+}

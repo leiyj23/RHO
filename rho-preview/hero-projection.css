@@ -1,0 +1,25 @@
+/* Only the Hero background. World XY retains its real plane tilt, without a
+   perspective camera or any per-tile transforms. */
+#top .hero-stage[data-projection="orthographic"] .hero-camera {
+  position: absolute;
+  inset: 0;
+  perspective: none;
+}
+#top .hero-stage[data-projection="orthographic"] .hero-plane {
+  width: var(--world-width, max(180vw, 230vh));
+  height: var(--world-height, auto);
+  aspect-ratio: 2412 / 2128;
+  transform-origin: 50% 50% 0;
+  /* Object heading applies in world XY, before the X tilt. Screen roll = 0. */
+  transform: translate(-50%, -50%) rotateX(var(--tilt, 38deg)) rotateZ(var(--heading, -34deg));
+}
+#top .hero-stage[data-gutters="thin"] .hero-plane::after {
+  /* The lines are inside the original opacity group and below the original
+     Hero mask. Both editions sample the same continuous, opaque video. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("./media/hero/relaxed-gutter.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}

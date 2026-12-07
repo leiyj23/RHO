@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "default": "cup-handover-preliminary",
+  "rollouts": [{
+    "id": "cup-handover-preliminary",
+    "name": "Online target adjustment",
+    "kind": "Real-world autonomous policy rollout",
+    "caption": "Representative autonomous rollout of ρ-WAM.",
+    "task": "Cup handover",
+    "capability": "online-target-adjustment",
+    "video": "./media/policy.mp4",
+    "poster": "./media/policy-poster.webp",
+    "duration": 17.5,
+    "events": [
+      {"time":1.5,"title":"Initial target","description":"The partner presents an open hand in the shared workspace."},
+      {"time":8.76,"title":"Human changes target","description":"With the cup already lifted, the partner draws the receiving hand inward and turns the palm."},
+      {"time":9.72,"title":"Robot adapts","description":"The visible gripper approach changes direction toward the new hand position."},
+      {"time":10.92,"title":"Successful handover","description":"The gripper releases the cup; the partner holds it independently."}
+    ]
+  }]
+}

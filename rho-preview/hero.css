@@ -1,0 +1,227 @@
+/* The only new styling in V4. V3 navigation, figure, and research sections retain
+   their stylesheet rules. Desktop/mobile plates share one affine projection. */
+#top.hero {
+  padding-top: 0;
+}
+
+#top .hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  min-height: 90svh;
+  background: var(--paper);
+}
+
+#top .hero-mosaic {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  container-type: size;
+  pointer-events: none;
+}
+
+#top .hero-plane {
+  /* The inverse bounds include the maximum stagger (150 px) on either side,
+     so even the slanted corners are covered by the authored footage. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(146vw, 230vh);
+  width: max(calc(113cqw + 31cqh), calc(42cqw + 190cqh));
+  aspect-ratio: 2142 / 1098;
+  transform: translate(-50%, -50%) matrix(1, -.218, .268, 1, 0, 0);
+  opacity: .31;
+}
+
+#top .hero-plane > picture,
+#top .hero-plane picture > img,
+#top .hero-plane > video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#top .hero-plane > video {
+  opacity: 0;
+  transition: opacity .23s ease;
+}
+
+#top .hero-stage[data-motion-ready="true"] .hero-plane > video {
+  opacity: 1;
+}
+
+#top .hero-mosaic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* White owns the center and the exit; the clear outside has more contrast. */
+  background:
+    radial-gradient(ellipse 51% 46% at 50% 44%,
+      rgb(255 255 255 / .83) 0%,
+      rgb(255 255 255 / .77) 53%,
+      rgb(255 255 255 / .67) 70%,
+      rgb(255 255 255 / .31) 89%,
+      transparent 100%),
+    linear-gradient(180deg,
+      rgb(255 255 255 / .26) 0%, transparent 14%, transparent 55%,
+      rgb(255 255 255 / .28) 74%, rgb(255 255 255 / .80) 89%, #fff 100%);
+}
+
+#top .hero-identity {
+  padding-block: 56px 102px;
+  position: relative;
+  max-width: 1130px;
+}
+
+#top .hero-identity .research-status {
+  font-weight: 615;
+  color: var(--ink2);
+  margin-bottom: 22px;
+}
+
+#top .hero-identity h1 {
+  font-size: clamp(37px, 4.06vw, 62px);
+  letter-spacing: -.061em;
+}
+
+#top .hero-compound {
+  white-space: nowrap;
+}
+
+#top .hero-identity .paper-claim {
+  margin-block: 22px 26px;
+}
+
+#top .hero-identity .author-notes {
+  margin-top: 9px;
+}
+
+#top .hero-scroll {
+  position: absolute;
+  inset: auto auto 26px 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
+  white-space: nowrap;
+  text-decoration: none;
+  padding: 4px 11px;
+}
+
+#top .hero-scroll::after {
+  content: "";
+  width: 1px;
+  height: 19px;
+  background: linear-gradient(var(--gold), #a7794544);
+}
+
+#top .hero-scroll:hover {
+  color: var(--ink);
+}
+
+#top .hero-motion-toggle {
+  position: absolute;
+  inset: auto max(24px, var(--gutter)) 29px auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 535;
+  padding: 8px 3px;
+}
+
+#top .hero-motion-toggle:hover {
+  color: var(--ink);
+}
+
+#top .hero-motion-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+#top .hero-motion-toggle[data-paused="false"] .hero-play,
+#top .hero-motion-toggle[data-paused="true"] .hero-pause {
+  display: none;
+}
+
+#top .hero-teaser {
+  padding-top: clamp(27px, 3.4vw, 54px);
+  scroll-margin-top: 7px;
+}
+
+#top .hero-teaser .first-figure {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  #top .hero-stage {
+    min-height: 630px;
+    min-height: max(603px, calc(100svh - var(--nav)));
+  }
+
+  #top .hero-plane {
+    width: max(175vw, 107vh);
+    width: max(calc(118cqw + 33cqh), calc(19cqw + 88cqh));
+    aspect-ratio: 1048 / 1178;
+    opacity: .31;
+  }
+
+  #top .hero-mosaic::after {
+    background:
+      radial-gradient(ellipse 82% 44% at 50% 43%,
+        rgb(255 255 255 / .88) 0%,
+        rgb(255 255 255 / .84) 44%,
+        rgb(255 255 255 / .66) 74%,
+        transparent 100%),
+      linear-gradient(180deg,
+        rgb(255 255 255 / .10) 0%, transparent 15%, transparent 63%,
+        rgb(255 255 255 / .42) 78%, #fff 100%);
+  }
+
+  #top .hero-identity {
+    padding-block: 55px 95px;
+  }
+
+  #top .hero-identity h1 {
+    font-size: clamp(24px, 6.95vw, 44px);
+    max-width: 100%;
+    letter-spacing: -.059em;
+  }
+
+  #top .hero-identity .research-status {
+    margin-bottom: 18px;
+  }
+
+  #top .hero-identity .paper-claim {
+    margin-block: 19px 20px;
+  }
+
+  #top .hero-teaser {
+    padding-top: 25px;
+  }
+
+  #top .hero-scroll {
+    bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top .hero-plane > video {
+    display: none;
+    transition: none;
+  }
+}

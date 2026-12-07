@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="ρ-WAM and ρ-Interact: joint human, world, and action modeling for robot–human–object interaction. Local research preview.">
+  <title>ρ — Joint Human–World–Action Modeling · Orthographic Oblique</title>
+  <link rel="icon" href="./rho.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./wam.css">
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./hero-projection.css">
+  <link rel="stylesheet" href="./interaction-polish.css">
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./hero-projection.js"></script>
+  <script type="module" src="./hero.js"></script>
+  <script type="module" src="./interaction-polish.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="sitebar" id="sitebar">
+    <div class="nav-frame">
+      <a class="project-mark" href="#top" aria-label="ρ project home">ρ</a>
+      <nav class="chapter-nav" id="chapter-nav" aria-label="Page sections">
+        <a href="#top">Overview</a><a href="#adaptation">ρ-WAM</a><a href="#prediction">Prediction</a><a href="#interact">ρ-Interact</a><a href="#atlas">Atlas</a><a href="#dynamics">Dynamics</a><a href="#dataset">Coverage</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-controls="chapter-nav" aria-expanded="false">Contents</button>
+    </div>
+    <div class="reading-line" aria-hidden="true"></div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="hero-stage" data-projection="orthographic" data-gutters="thin" data-mosaic-source="./media/hero/relaxed-xy.mp4">
+        <div class="hero-mosaic" aria-hidden="true">
+          <div class="hero-camera">
+            <div class="hero-plane">
+              <picture>
+                <source media="(max-width: 760px)" srcset="./media/hero/relaxed-xy-mobile.webp">
+                <img class="hero-still" src="./media/hero/relaxed-xy.webp" alt="" width="2412" height="2128" decoding="async" fetchpriority="high">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="page hero-inner hero-identity">
+          <p class="research-status">Preliminary research</p>
+          <h1 id="paper-title"><span class="rho-prefix">ρ:</span> Joint <span class="hero-compound">Human–World–Action</span> Modeling<br class="wide-only"> <span class="paper-context">for <span class="hero-compound">Robot–Human–Object</span> Interaction</span></h1>
+          <p class="paper-claim">Generalize across people. Adapt online.</p>
+          <p class="authors"><span>Yijia Lei,</span><span>Chenghan Yang<sup aria-label="equal contribution">*</sup>,</span><span>Junyun Li<sup aria-label="equal contribution">*</sup>,</span><span>Tela Meng<sup aria-label="equal contribution">*</sup>,</span><span>Miao Liu,</span><span>Yao Feng<sup aria-label="corresponding author">†</sup></span></p>
+          <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+        </div>
+        <a class="hero-scroll" href="#paper-figure">Paper figure</a>
+        <button class="hero-motion-toggle" type="button" data-paused="false" hidden>
+          <svg class="hero-pause" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.4 3.7v8.6M10.6 3.7v8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="hero-play" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5.2 3.7 6.6 4.3-6.6 4.3Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+          <span>Pause motion</span>
+        </button>
+      </div>
+      <div class="page hero-inner hero-teaser" id="paper-figure">
+        <figure class="first-figure">
+          <a class="first-figure-link" href="#teaser" data-open-figure aria-label="Explore the paper figure">
+            <img src="./media/teaser-online-adaptation-v2.png" alt="Paper teaser: ρ-WAM anticipates human and robot motion, articulated structure helps describe behavior across people, and ρ-Interact records four physical relationships and three timing patterns." width="5752" height="2420" loading="lazy" decoding="async" fetchpriority="low">
+          </a>
+          <figcaption><span><strong class="wam-color">ρ-WAM</strong> models motion. <strong class="dataset-color">ρ-Interact</strong> records the physical interactions.</span><a href="#teaser" data-open-figure aria-controls="teaser" aria-expanded="false">Explore the paper figure</a></figcaption>
+        </figure>
+        <details class="figure-disclosure" id="teaser">
+          <summary>Explore the paper figure</summary>
+          <div class="overview-study">
+            <div class="teaser-picks" aria-label="Paper figure views">
+              <button type="button" data-teaser="model" aria-pressed="false">ρ-WAM</button>
+              <button type="button" data-teaser="question" aria-pressed="true">Across people</button>
+              <button type="button" data-teaser="data" aria-pressed="false">ρ-Interact</button>
+            </div>
+            <div class="figure-drawer-grid">
+              <div class="paper-loupe" data-active="question" id="teaser-art">
+                <img src="./media/teaser-online-adaptation-v2.png" alt="Zoomed region of the original paper figure" width="5752" height="2420" loading="lazy">
+              </div>
+              <div class="teaser-explain" id="teaser-explain" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section case-section" id="adaptation" aria-labelledby="adapt-title">
+      <div class="page">
+        <header class="section-intro video-intro wam-video-intro">
+          <p class="wam-signature">ρ-WAM <span>Joint Human–World–Action Modeling</span></p>
+          <h2 id="adapt-title">Online adaptation to human behavior</h2>
+          <p>In repeated real-world cup handovers, ρ-WAM redirected ongoing actions toward updated receiving positions as people moved. The rollout below is one representative success from those preliminary trials.</p>
+        </header>
+        <figure class="policy-scene">
+          <div id="policy-picker" class="policy-picker" hidden></div>
+          <div class="media-frame">
+            <video id="policy-video" playsinline preload="none" poster="./media/policy-poster.webp" data-src="./media/policy.mp4" aria-label="Real-world autonomous cup handover with a changing receiving pose"></video>
+            <button type="button" class="video-trigger" data-play="policy-video"><span class="play-glyph" aria-hidden="true"></span>Play rollout</button>
+          </div>
+          <figcaption class="video-caption"><strong id="policy-caption">Representative autonomous rollout of ρ-WAM.</strong><span id="policy-kind">Cup handover · Preliminary qualitative evidence</span></figcaption>
+          <div class="interaction-timeline policy-timeline" data-timeline="policy">
+            <div class="timeline-track"></div><div class="timeline-chapters"></div>
+            <div class="observed-event"><p id="policy-event-copy"></p><output class="play-time" aria-label="Playback time"></output></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wam-section" id="prediction" aria-labelledby="prediction-title">
+      <div class="page">
+        <header class="wam-heading">
+          <div><p class="wam-signature">ρ-WAM</p><h2 id="prediction-title">Joint prediction in action</h2></div>
+          <p>From the robot’s own view, ρ-WAM forecasts where the person will move and how both robot arms will act. Each example pairs the actual inputs with the two outputs of a single inference.</p>
+        </header>
+        <div id="prediction-app" class="wam-app" aria-label="Joint human motion and robot action forecast player">
+          <p class="wam-loading">Loading the forecast explorer…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wam-section wam-evolve-section" id="evolution" aria-labelledby="evolution-title">
+      <div class="page">
+        <header class="wam-heading">
+          <div><p class="wam-signature">ρ-WAM</p><h2 id="evolution-title">How predictions evolve</h2></div>
+          <p>Step through new observations as the partner moves. In the same robot frame, compare the current wrist and gripper trajectories with the previous plan where their future time windows overlap.</p>
+        </header>
+        <div id="evolution-app" class="wam-app" aria-label="Prediction evolution across observations">
+          <p class="wam-loading">Loading prediction anchors…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wam-method" id="method" aria-labelledby="method-title">
+      <div class="page wam-method-layout">
+        <header><p class="wam-signature">ρ-WAM</p><h2 id="method-title">A shared frame for prediction</h2></header>
+        <div class="wam-method-copy">
+          <p>We represent articulated human motion in the robot frame, separating global movement from motion relative to the body. A shared spatial frame lets the model reason about the person’s future motion together with its own next actions.</p>
+          <dl class="wam-method-modes">
+            <div><dt>Training</dt><dd><b>Human motion</b><i>+</i><b>Visual dynamics</b><i>+</i><b>Robot actions</b></dd></div>
+            <div><dt>Deployment</dt><dd><b>Human motion</b><i>+</i><b>Robot actions</b></dd></div>
+          </dl>
+          <p class="wam-method-note">The forecasts above use the raw-motion variant. At deployment, the robot executes a short prefix before replanning from new observations. Architecture and training details forthcoming.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="dataset-boundary page" id="interact"><span>ρ-Interact</span><p>Motion-Grounded Human–Robot Interaction Dataset</p></div>
+
+    <section class="section film-section" id="perspectives" aria-labelledby="film-title">
+      <div class="page">
+        <header class="film-heading"><h2 id="film-title">One interaction,<br>multiple perspectives.</h2><p>A recorded interaction seen through three cameras and two virtual camera moves, with human and robot motion aligned in a common frame.</p></header>
+        <figure class="perspectives-scene">
+          <div class="media-frame">
+            <video id="fancy-video" playsinline muted preload="none" poster="./media/perspectives-poster.png" data-src="./media/perspectives.mp4" aria-label="Twenty-four second multi-view recorded Clear and Place interaction"></video>
+            <button type="button" class="video-trigger" data-play="fancy-video"><span class="play-glyph" aria-hidden="true"></span>Play film</button>
+          </div>
+          <div class="interaction-timeline film-timeline" data-timeline="fancy">
+            <div class="timeline-track"></div><div class="timeline-chapters"></div>
+            <div class="observed-event"><p id="film-chapter-copy"></p><output class="play-time" aria-label="Playback time"></output></div>
+          </div>
+          <figcaption class="film-note"><strong>T010 · Clear and Place.</strong> The three-dimensional motion was refined for this visualization. The film is based on a recorded interaction; it is neither a policy rollout nor a test of reconstruction accuracy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section atlas-section" id="atlas" aria-labelledby="atlas-title">
+      <div class="page">
+        <div class="atlas-head">
+          <h2 id="atlas-title">The Interaction Atlas</h2>
+          <p>Explore 28 ego-view dataset demonstrations, from object handovers to coordinated tasks.</p>
+        </div>
+        <div id="atlas-app" aria-label="Interaction Atlas explorer" data-ready="false"></div>
+      </div>
+    </section>
+
+    <section class="section dynamics-section" id="dynamics" aria-labelledby="dynamics-title">
+      <div class="page dynamics-wrap">
+        <header class="dynamics-heading"><h2 id="dynamics-title">Three ways timing matters</h2><p>Compare who moves first, when a person changes their plan, and when the robot can respond.</p></header>
+        <div id="dynamics-app"></div>
+      </div>
+    </section>
+
+    <section class="section dataset-section" id="dataset" aria-labelledby="dataset-title">
+      <div class="page">
+        <header class="dataset-heading"><div><p class="dataset-signature">ρ-Interact</p><h2 id="dataset-title">A living record of interaction</h2></div><p>Replay the collection by recording date. Each step updates the task, behavior and partner views from the same audited episodes.</p></header>
+        <div id="stats-app" aria-label="Dataset growth and coordinated coverage" data-ready="false"></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="page"><span><b class="wam-color">ρ-WAM</b> <span class="footer-divider">/</span> <b class="dataset-color">ρ-Interact</b></span><a href="#top">Back to top</a></div>
+  </footer>
+  <noscript><p class="noscript">Enable JavaScript to use the video chapter controls, Interaction Atlas, and audited dataset replay.</p></noscript>
+</body>
+</html>
