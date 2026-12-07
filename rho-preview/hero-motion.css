@@ -1,0 +1,52 @@
+/* The canvas lives in the original, already projected XY plane. Its contents
+   are opaque; the original plane opacity and viewport white mask still apply. */
+#top .hero-plane > .hero-marquee-surface {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+#top .hero-stage[data-row-marquee][data-motion-ready="true"] .hero-marquee-surface {
+  visibility: visible;
+}
+#top .hero-stage[data-row-marquee][data-motion-ready="true"] .hero-plane::after {
+  visibility: hidden; /* the canvas draws the same 4 px gutters in world XY */
+}
+#top .hero-stage[data-row-marquee] .hero-plane > .hero-marquee-media {
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+#top #paper-title .hero-name-r { color: var(--gold); }
+#top #paper-title .hero-name-h { color: var(--cyan); }
+#top #paper-title .hero-name-o { color: #df7893; } /* Teaser Joint Manipulation fill */
+/* Paint just one glyph in the existing text run. Highlight styling never
+   participates in line breaking, tracking or kerning. */
+#top #paper-title .paper-context .hero-compound::highlight(hero-title-r) { color: var(--gold); }
+#top #paper-title .paper-context .hero-compound::highlight(hero-title-h) { color: var(--cyan); }
+#top #paper-title .paper-context .hero-compound::highlight(hero-title-o) { color: #df7893; }
+/* Motion used to be poster-only on phones. Keep the newly available control
+   beside, not over, the unchanged Paper figure link on narrow handsets. */
+@media (max-width: 360px) {
+  #top .hero-stage[data-row-marquee] .hero-motion-toggle {
+    right: 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top .hero-stage[data-row-marquee][data-motion-ready="true"] .hero-marquee-surface {
+    visibility: hidden;
+  }
+  #top .hero-stage[data-row-marquee][data-motion-ready="true"] .hero-plane::after {
+    visibility: visible;
+  }
+  #top .hero-stage[data-row-marquee] .hero-motion-toggle {
+    display: none;
+  }
+}

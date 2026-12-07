@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="./wam.css">
   <link rel="stylesheet" href="./hero.css">
   <link rel="stylesheet" href="./hero-projection.css">
+  <link rel="stylesheet" href="./hero-motion.css">
   <link rel="stylesheet" href="./interaction-polish.css">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./hero-projection.js"></script>
-  <script type="module" src="./hero.js"></script>
+  <script type="module" src="./hero.js?v=marquee-v1"></script>
   <script type="module" src="./interaction-polish.js"></script>
 </head>
 <body>
@@ -33,7 +34,7 @@
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="paper-title">
-      <div class="hero-stage" data-projection="orthographic" data-gutters="thin" data-mosaic-source="./media/hero/relaxed-xy.mp4">
+      <div class="hero-stage" data-projection="orthographic" data-gutters="thin" data-row-marquee data-mosaic-source="./media/hero/relaxed-xy.mp4" data-mosaic-mobile-source="./media/hero/relaxed-xy-mobile.mp4">
         <div class="hero-mosaic" aria-hidden="true">
           <div class="hero-camera">
             <div class="hero-plane">
